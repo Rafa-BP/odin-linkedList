@@ -8,9 +8,9 @@ function Node(value, next) {
 function LinkedList(head) {
     return {
         head: head,
-        append(node, newNode) {
+        append(val, newNode = Node(val), node = this.head, ) {
             if (node.next) {
-                return this.append(node.next, newNode);
+                return this.append(0, newNode, node.next);
             }
 
             node.next = newNode;
@@ -64,10 +64,11 @@ function LinkedList(head) {
 
 const list = LinkedList(Node("A"));
 
-list.append(list.head, Node("B"))
-
-list.prepend(Node(0));
-
-console.log(list.at(0));
+list.append("dog");
+list.append("cat");
+list.append("parrot");
+list.append("hamster");
+list.append("snake");
+list.append("turtle");
 
 console.log(list.toString())
